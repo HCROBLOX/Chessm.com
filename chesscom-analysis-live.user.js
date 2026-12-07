@@ -3,7 +3,7 @@
 // @namespace    local-stockfish-analysis
 // @version      2.0.0
 // @description  Tự đọc bàn Analysis của chess.com, phân tích nhanh bằng Stockfish lite và vẽ mũi tên nước tốt nhất. Chỉ chạy ở trang Analysis.
-// @match        https://www.chess.com/play/online
+// @match        https://www.chess.com/game
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
@@ -19,7 +19,7 @@
   const MIN_ARROW_DEPTH = 8;   // vẽ mũi tên sớm từ độ sâu này để cảm giác nhanh
   // ==================================================================================================
 
-  if (!location.pathname.startsWith('/home')) return; // không bao giờ chạy ở trang chơi
+  if (!location.pathname.startsWith('/game')) return; // không bao giờ chạy ở trang chơi
   if (document.getElementById('sfp')) return;
 
   const dir = GH_DIR.replace(/^\/|\/$/g, '');
