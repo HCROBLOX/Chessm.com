@@ -3,7 +3,7 @@
 // @namespace    local-stockfish-analysis
 // @version      2.0.0
 // @description  Tự đọc bàn Analysis của chess.com, phân tích nhanh bằng Stockfish lite và vẽ mũi tên nước tốt nhất. Chỉ chạy ở trang Analysis.
-// @match        https://www.chess.com/home*
+// @match        https://www.chess.com/play/online
 // @grant        none
 // @run-at       document-idle
 // ==/UserScript==
