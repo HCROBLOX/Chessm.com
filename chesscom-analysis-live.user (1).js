@@ -13,7 +13,7 @@
 
   // ===== CẤU HÌNH =====
   const GH_USER = 'HCROBLOX';  // tài khoản GitHub chứa file Stockfish lite (.js + .wasm), đã bật GitHub Pages
-  const GH_REPO = 'Stockfish';
+  const GH_REPO = 'Chessm.com';
   const GH_DIR  = '';          // thư mục trong repo, '' nếu ở gốc
   const TARGET_DEPTH = 22;     // độ sâu tối đa, kết quả cập nhật liên tục trong lúc chạy
   const MIN_SHOW_DEPTH = 8;    // hiện kết quả sớm từ độ sâu này
@@ -22,11 +22,10 @@
 
   if (window.__sfLive) return;
   window.__sfLive = true;
-  const isAnalysis = () => /^\/analysis(\/|$)/.test(location.pathname); // trang chơi luôn bị tắt
 
   const dir = GH_DIR.replace(/^\/|\/$/g, '');
   const BASE = 'https://' + GH_USER + '.github.io/' + GH_REPO + '/' + (dir ? dir + '/' : '');
-  const FALLBACK = ['stockfish-lite.js', 'stockfish.js', 'stockfish-17.1-lite-single-03e3232.js', 'stockfish-nnue-16-single.js'];
+  const FALLBACK = ['stockfish-lite.js', 'stockfish.js', 'stockfish-17.1-lite-single-03e3232.js', 'stockfish-19-single.js'];
   const CHESSJS = 'https://cdnjs.cloudflare.com/ajax/libs/chess.js/0.10.3/chess.min.js';
   const NS = 'http://www.w3.org/2000/svg';
 
