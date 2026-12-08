@@ -335,4 +335,4 @@
     else { const i = hist.findIndex(h => h.fen === f); if (i >= 0) hist.length = i + 1; else hist = [{ fen: f, ev: null }]; }
     if (hist.length > 150) hist.shift();
     badge = null; classified = ''; lastKey = ''; prevFen = f;
-  }
+  }})(); 
