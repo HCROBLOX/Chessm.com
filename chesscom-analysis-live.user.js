@@ -16,7 +16,7 @@
   const GH_USER = 'HCROBLOX';   // tài khoản GitHub
   const GH_REPO = 'Chessm.com'; // tên repo (dự án), đã bật GitHub Pages
   const GH_DIR  = '';           // thư mục trong repo, '' nếu ở gốc
-  const OWN_HOSTS = [];          // web của bạn, ví dụ ['bot.tenban.com']: script bật ở mọi trang của domain này (nhớ thêm dòng @match cho domain đó ở đầu file)
+  const OWN_HOSTS = [chess.com/*];          // web của bạn, ví dụ ['bot.tenban.com']: script bật ở mọi trang của domain này (nhớ thêm dòng @match cho domain đó ở đầu file)
   const ENGINE_FILE = '';       // tên chính xác file Stockfish 19 lite single .js; để '' để tự dò (ưu tiên tên có 19, lite, single)
   const TARGET_DEPTH = 22;     // độ sâu tối đa, kết quả cập nhật liên tục trong lúc chạy
   const MIN_SHOW_DEPTH = 8;    // hiện kết quả sớm từ độ sâu này
@@ -336,30 +336,3 @@
     if (hist.length > 150) hist.shift();
     badge = null; classified = ''; lastKey = ''; prevFen = f;
   }
-
-  /* ---------- Theo dõi: tự bật ở /analysis, tự tắt ở trang khác ---------- */
-  function tick() {
-    const on = isAnalysis() && !closed;
-    if (on !== wasOn) {
-      wasOn = on; visibility();
-      if (on) { if (!booted) { booted = true; loadScript(CHESSJS).then(initEngine).catch(e => say('Không tải được chess.js: ' + e.message)); } lastFen = ''; }
-      else { jobToken++; arrowLines = []; badge = null; stopEngine(); hideOverlay(); }
-    }
-    if (!on) return;
-    drawOverlay();
-    if (!follow || !ready || typeof Chess === 'undefined') return;
-    const f = readBoard();
-    if (f && f !== lastFen) { positionChanged(f); lastFen = f; analyze(f); }
-  }
-  applyCfg();
-  console.log('[Stockfish script] đã nạp, trang:', location.pathname);
-  if (!isAnalysis()) {
-    const t = document.createElement('div');
-    t.textContent = ON_CHESSCOM ? 'Stockfish đã nạp. Mở chess.com/analysis để dùng.' : 'Stockfish đã nạp nhưng domain này chưa có trong OWN_HOSTS.';
-    t.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:99999;background:#1d4ed8;color:#fff;font:13px system-ui,sans-serif;padding:8px 14px;border-radius:20px;box-shadow:0 4px 16px #0008';
-    document.body.appendChild(t); setTimeout(() => t.remove(), 4000);
-  }
-  setInterval(tick, 250);
-  addEventListener('resize', () => { lastKey = ''; drawOverlay(); });
-  addEventListener('scroll', () => { lastKey = ''; drawOverlay(); }, true);
-})();
